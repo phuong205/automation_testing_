@@ -1,0 +1,27 @@
+//Thực hành bài 8
+import {test,expect} from '@playwright/test';
+test ('Thuchanh assertion',async({page})=>{
+    await page.goto('https://saucedemo.com/',{timeout:30000});
+    await page.getByPlaceholder('Username').fill('standard_user');
+    await page.getByPlaceholder('Password').fill('secret_sauce');
+    await page.getByRole('button',{name:'login-button'}).click();
+    await expect(page).toHaveURL('/.*inventory.html/');
+    await expect.soft(page.locator('.title')).toHaveText('Product');
+    await expect.soft(page.locator('#add-to-cart-sauce-labs-backpack')).toBeVisible();
+    await expect(page.locator('[data-test="login-button"]')).not.toBeVisible();
+})
+// Bai1
+import {test,expect} from'@playwright/test';
+test ('thuc hanh bai 1-bai 8',async({page})=>{
+    await page.goto('https://demoqa.com/text-box');
+    await page.getByPlaceholder('Full name').fill('Nguyen Thi Phuong');
+    await page.getByPlaceholder('name@example.com').fill('phuong@gmail.com');
+    await page.getByPlaceholder('Current Address').fill('Minh Khai Ha Noi');
+    await page.locator('#permanentAddress').fill('Ha Noi');
+    await page.getByRole('button',{name:'Submit'}).click();
+    await expect.soft(page.locator('#name')).toContainText('Name:Nguyen Thi Phuong');
+    await expect.soft(page.locator('#email')).toContainText('Email:phuong@gmail.com');
+    await expect.soft(page.locator('p#currentAddress')).toContainText('Minh Khai Ha Noi');
+})
+
+
